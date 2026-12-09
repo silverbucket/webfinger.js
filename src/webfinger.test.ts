@@ -560,6 +560,57 @@ describe('WebFinger', () => {
         }
       });
 
+      it('should block the local-use NAT64 prefix (64:ff9b:1::/48)', async () => {
+        const originalFetch = globalThis.fetch;
+        let fetchCalled = false;
+
+        globalThis.fetch = async () => {
+          fetchCalled = true;
+          throw new Error('Network request should not be made for blocked private hosts');
+        };
+
+        try {
+          const secureWebfinger = new WebFinger({
+            allow_private_addresses: false,
+            request_timeout: 1000,
+            uri_fallback: false
+          });
+
+          // RFC 8215 local-use prefix. Where the IPv4 address sits depends on
+          // the prefix length the operator picks (RFC 6052 §2.2), so the
+          // whole /48 is blocked.
+          const attackVectors = [
+            'test@[64:ff9b:1:a9fe:a9:fe00::]', // 169.254.169.254, /48 layout
+            'test@[64:ff9b:1:abcd::a9fe:a9fe]', // 169.254.169.254, /96 sub-prefix
+            'test@[64:ff9b:1:808:8:800::]' // 8.8.8.8, still non-global
+          ];
+
+          for (const maliciousAddress of attackVectors) {
+            await expect(secureWebfinger.lookup(maliciousAddress))
+              .rejects.toThrow('private or internal addresses are not allowed');
+          }
+
+          const requestedUrls: string[] = [];
+          globalThis.fetch = async (url: string | Request) => {
+            requestedUrls.push(typeof url === 'string' ? url : url.url);
+            return new Response(null, {
+              status: 302,
+              headers: { location: 'http://[64:ff9b:1:a9fe:a9:fe00::]/latest/meta-data/' }
+            });
+          };
+
+          await expect(secureWebfinger.lookup('test@example.com'))
+            .rejects.toThrow('redirect to private or internal address blocked');
+          expect(requestedUrls).toEqual([
+            'https://example.com/.well-known/webfinger?resource=acct:test@example.com'
+          ]);
+
+          expect(fetchCalled).toBe(false);
+        } finally {
+          globalThis.fetch = originalFetch;
+        }
+      });
+
       it('should block redirects to non-canonical loopback spellings', async () => {
         const originalFetch = globalThis.fetch;
 
