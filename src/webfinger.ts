@@ -372,6 +372,7 @@ export default class WebFinger {
    * - Multicast: 224.x.x.x-239.x.x.x, ff00::/8
    * - IPv4-mapped (`::ffff:0:0/96`), IPv4-compatible (`::/96`), and NAT64
    *   well-known prefix (`64:ff9b::/96`) forms of blocked IPv4 addresses
+   * - NAT64 local-use prefix: 64:ff9b:1::/48 (RFC 8215, not globally reachable)
    *
    * @private
    * @param host - The hostname or IP address to check (may include port)
@@ -448,6 +449,10 @@ export default class WebFinger {
 
       const firstGroup = ipv6[0];
       return (firstGroup & 0xfe00) === 0xfc00 || // Unique local (fc00::/7)
+        // RFC 8215 local-use NAT64 prefix (64:ff9b:1::/48). Not globally
+        // reachable, and the embedded IPv4 position depends on the prefix
+        // length each operator picks, so the whole range is blocked.
+        (firstGroup === 0x64 && ipv6[1] === 0xff9b && ipv6[2] === 0x0001) ||
         (firstGroup & 0xffc0) === 0xfe80 || // Link-local (fe80::/10)
         (firstGroup & 0xff00) === 0xff00; // Multicast (ff00::/8)
     }
