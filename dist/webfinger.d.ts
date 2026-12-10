@@ -146,10 +146,12 @@ export default class WebFinger {
      * Blocks the following address ranges:
      * - Localhost/unspecified: localhost, 0.0.0.0/8, 127.x.x.x, ::, ::1, localhost.localdomain
      * - Private IPv4: 10.x.x.x, 172.16-31.x.x, 192.168.x.x
+     * - Shared address space: 100.64.0.0/10 (CGNAT, Alibaba Cloud metadata)
      * - Link-local: 169.254.x.x, fe80::/10
      * - Multicast: 224.x.x.x-239.x.x.x, ff00::/8
      * - IPv4-mapped (`::ffff:0:0/96`), IPv4-compatible (`::/96`), and NAT64
      *   well-known prefix (`64:ff9b::/96`) forms of blocked IPv4 addresses
+     * - NAT64 local-use prefix: 64:ff9b:1::/48 (RFC 8215, not globally reachable)
      *
      * @private
      * @param host - The hostname or IP address to check (may include port)
