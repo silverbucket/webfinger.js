@@ -1,14 +1,14 @@
-**webfinger.js v3.1.0**
+**webfinger.js v3.1.1**
 
 ***
 
-# webfinger.js v3.1.0
+# webfinger.js v3.1.1
 
 ## Classes
 
 ### default
 
-Defined in: [src/webfinger.ts:233](https://github.com/silverbucket/webfinger.js/blob/master/src/webfinger.ts#L233)
+Defined in: [src/webfinger.ts:234](https://github.com/silverbucket/webfinger.js/blob/master/src/webfinger.ts#L234)
 
 WebFinger client for discovering user information across domains.
 
@@ -43,7 +43,7 @@ console.log(result.idx.properties.name);
 
 > **lookup**(`address`): `Promise`\<[`WebFingerResult`](#webfingerresult)\>
 
-Defined in: [src/webfinger.ts:789](https://github.com/silverbucket/webfinger.js/blob/master/src/webfinger.ts#L789)
+Defined in: [src/webfinger.ts:796](https://github.com/silverbucket/webfinger.js/blob/master/src/webfinger.ts#L796)
 
 Performs a WebFinger lookup for the given address with comprehensive SSRF protection.
 
@@ -100,7 +100,7 @@ await webfinger.lookup('user@192.168.1.1');  // Direct access blocked
 
 > **lookupLink**(`address`, `rel`): `Promise`\<[`LinkObject`](#linkobject)\>
 
-Defined in: [src/webfinger.ts:865](https://github.com/silverbucket/webfinger.js/blob/master/src/webfinger.ts#L865)
+Defined in: [src/webfinger.ts:872](https://github.com/silverbucket/webfinger.js/blob/master/src/webfinger.ts#L872)
 
 Looks up a specific link relation for the given address.
 
@@ -147,7 +147,7 @@ try {
 
 ### WebFingerError
 
-Defined in: [src/webfinger.ts:189](https://github.com/silverbucket/webfinger.js/blob/master/src/webfinger.ts#L189)
+Defined in: [src/webfinger.ts:190](https://github.com/silverbucket/webfinger.js/blob/master/src/webfinger.ts#L190)
 
 Custom error class for WebFinger-specific errors.
 
@@ -181,7 +181,7 @@ try {
 
 > **new WebFingerError**(`message`, `status?`): [`WebFingerError`](#webfingererror)
 
-Defined in: [src/webfinger.ts:199](https://github.com/silverbucket/webfinger.js/blob/master/src/webfinger.ts#L199)
+Defined in: [src/webfinger.ts:200](https://github.com/silverbucket/webfinger.js/blob/master/src/webfinger.ts#L200)
 
 Creates a new WebFingerError instance.
 
@@ -351,7 +351,7 @@ Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
 
 > `optional` **status?**: `number`
 
-Defined in: [src/webfinger.ts:191](https://github.com/silverbucket/webfinger.js/blob/master/src/webfinger.ts#L191)
+Defined in: [src/webfinger.ts:192](https://github.com/silverbucket/webfinger.js/blob/master/src/webfinger.ts#L192)
 
 HTTP status code if the error originated from an HTTP response
 
@@ -381,7 +381,7 @@ not capture any frames.
 
 > **JRD** = `object`
 
-Defined in: [src/webfinger.ts:131](https://github.com/silverbucket/webfinger.js/blob/master/src/webfinger.ts#L131)
+Defined in: [src/webfinger.ts:132](https://github.com/silverbucket/webfinger.js/blob/master/src/webfinger.ts#L132)
 
 JSON Resource Descriptor - Raw WebFinger response format
 
@@ -391,25 +391,25 @@ JSON Resource Descriptor - Raw WebFinger response format
 
 > `optional` **error?**: `string`
 
-Defined in: [src/webfinger.ts:135](https://github.com/silverbucket/webfinger.js/blob/master/src/webfinger.ts#L135)
+Defined in: [src/webfinger.ts:136](https://github.com/silverbucket/webfinger.js/blob/master/src/webfinger.ts#L136)
 
 ##### links
 
 > **links**: `Record`\<`string`, `unknown`\>[]
 
-Defined in: [src/webfinger.ts:133](https://github.com/silverbucket/webfinger.js/blob/master/src/webfinger.ts#L133)
+Defined in: [src/webfinger.ts:134](https://github.com/silverbucket/webfinger.js/blob/master/src/webfinger.ts#L134)
 
 ##### properties?
 
 > `optional` **properties?**: `Record`\<`string`, `unknown`\>
 
-Defined in: [src/webfinger.ts:134](https://github.com/silverbucket/webfinger.js/blob/master/src/webfinger.ts#L134)
+Defined in: [src/webfinger.ts:135](https://github.com/silverbucket/webfinger.js/blob/master/src/webfinger.ts#L135)
 
 ##### subject?
 
 > `optional` **subject?**: `string`
 
-Defined in: [src/webfinger.ts:132](https://github.com/silverbucket/webfinger.js/blob/master/src/webfinger.ts#L132)
+Defined in: [src/webfinger.ts:133](https://github.com/silverbucket/webfinger.js/blob/master/src/webfinger.ts#L133)
 
 ***
 
@@ -417,7 +417,7 @@ Defined in: [src/webfinger.ts:132](https://github.com/silverbucket/webfinger.js/
 
 > **LinkObject** = `object`
 
-Defined in: [src/webfinger.ts:154](https://github.com/silverbucket/webfinger.js/blob/master/src/webfinger.ts#L154)
+Defined in: [src/webfinger.ts:155](https://github.com/silverbucket/webfinger.js/blob/master/src/webfinger.ts#L155)
 
 Individual link object in WebFinger response
 
@@ -433,7 +433,7 @@ Additional properties
 
 > **href**: `string`
 
-Defined in: [src/webfinger.ts:156](https://github.com/silverbucket/webfinger.js/blob/master/src/webfinger.ts#L156)
+Defined in: [src/webfinger.ts:157](https://github.com/silverbucket/webfinger.js/blob/master/src/webfinger.ts#L157)
 
 Target URL
 
@@ -441,7 +441,7 @@ Target URL
 
 > `optional` **properties?**: `Record`\<`string`, `string` \| `null`\>
 
-Defined in: [src/webfinger.ts:162](https://github.com/silverbucket/webfinger.js/blob/master/src/webfinger.ts#L162)
+Defined in: [src/webfinger.ts:163](https://github.com/silverbucket/webfinger.js/blob/master/src/webfinger.ts#L163)
 
 RFC 7033 link properties
 
@@ -449,7 +449,7 @@ RFC 7033 link properties
 
 > **rel**: `string`
 
-Defined in: [src/webfinger.ts:158](https://github.com/silverbucket/webfinger.js/blob/master/src/webfinger.ts#L158)
+Defined in: [src/webfinger.ts:159](https://github.com/silverbucket/webfinger.js/blob/master/src/webfinger.ts#L159)
 
 Link relation type
 
@@ -457,7 +457,7 @@ Link relation type
 
 > `optional` **type?**: `string`
 
-Defined in: [src/webfinger.ts:160](https://github.com/silverbucket/webfinger.js/blob/master/src/webfinger.ts#L160)
+Defined in: [src/webfinger.ts:161](https://github.com/silverbucket/webfinger.js/blob/master/src/webfinger.ts#L161)
 
 MIME type (optional)
 
@@ -467,7 +467,7 @@ MIME type (optional)
 
 > **WebFingerConfig** = `object`
 
-Defined in: [src/webfinger.ts:113](https://github.com/silverbucket/webfinger.js/blob/master/src/webfinger.ts#L113)
+Defined in: [src/webfinger.ts:114](https://github.com/silverbucket/webfinger.js/blob/master/src/webfinger.ts#L114)
 
 Configuration options for WebFinger client
 
@@ -477,7 +477,7 @@ Configuration options for WebFinger client
 
 > **allow\_private\_addresses**: `boolean`
 
-Defined in: [src/webfinger.ts:125](https://github.com/silverbucket/webfinger.js/blob/master/src/webfinger.ts#L125)
+Defined in: [src/webfinger.ts:126](https://github.com/silverbucket/webfinger.js/blob/master/src/webfinger.ts#L126)
 
 Allow private/internal addresses (DANGEROUS - only for development).
 
@@ -485,7 +485,7 @@ Allow private/internal addresses (DANGEROUS - only for development).
 
 > **request\_timeout**: `number`
 
-Defined in: [src/webfinger.ts:123](https://github.com/silverbucket/webfinger.js/blob/master/src/webfinger.ts#L123)
+Defined in: [src/webfinger.ts:124](https://github.com/silverbucket/webfinger.js/blob/master/src/webfinger.ts#L124)
 
 Request timeout in milliseconds. Applied per HTTP attempt:
 each redirect hop and fallback URI gets a fresh budget, so the
@@ -495,7 +495,7 @@ worst-case wall time is roughly (timeout) × (redirects + 1) × (URIs) × (proto
 
 > **tls\_only**: `boolean`
 
-Defined in: [src/webfinger.ts:115](https://github.com/silverbucket/webfinger.js/blob/master/src/webfinger.ts#L115)
+Defined in: [src/webfinger.ts:116](https://github.com/silverbucket/webfinger.js/blob/master/src/webfinger.ts#L116)
 
 Use HTTPS only. When false, allows HTTP fallback for localhost.
 
@@ -503,7 +503,7 @@ Use HTTPS only. When false, allows HTTP fallback for localhost.
 
 > **uri\_fallback**: `boolean`
 
-Defined in: [src/webfinger.ts:117](https://github.com/silverbucket/webfinger.js/blob/master/src/webfinger.ts#L117)
+Defined in: [src/webfinger.ts:118](https://github.com/silverbucket/webfinger.js/blob/master/src/webfinger.ts#L118)
 
 Enable host-meta and host-meta.json fallback endpoints.
 
@@ -513,7 +513,7 @@ Enable host-meta and host-meta.json fallback endpoints.
 
 > **WebFingerResult** = `object`
 
-Defined in: [src/webfinger.ts:141](https://github.com/silverbucket/webfinger.js/blob/master/src/webfinger.ts#L141)
+Defined in: [src/webfinger.ts:142](https://github.com/silverbucket/webfinger.js/blob/master/src/webfinger.ts#L142)
 
 Complete WebFinger lookup result with processed data
 
@@ -523,7 +523,7 @@ Complete WebFinger lookup result with processed data
 
 > **idx**: `object`
 
-Defined in: [src/webfinger.ts:143](https://github.com/silverbucket/webfinger.js/blob/master/src/webfinger.ts#L143)
+Defined in: [src/webfinger.ts:144](https://github.com/silverbucket/webfinger.js/blob/master/src/webfinger.ts#L144)
 
 ###### links
 
@@ -541,4 +541,4 @@ Defined in: [src/webfinger.ts:143](https://github.com/silverbucket/webfinger.js/
 
 > **object**: [`JRD`](#jrd)
 
-Defined in: [src/webfinger.ts:142](https://github.com/silverbucket/webfinger.js/blob/master/src/webfinger.ts#L142)
+Defined in: [src/webfinger.ts:143](https://github.com/silverbucket/webfinger.js/blob/master/src/webfinger.ts#L143)

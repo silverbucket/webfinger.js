@@ -13,7 +13,7 @@
   }
 }(typeof self !== 'undefined' ? self : this, function () {
 'use strict';
-// webfinger.js v3.1.0
+// webfinger.js v3.1.1
 
 // src/webfinger.ts
 /*!
@@ -89,7 +89,7 @@ function parseIPv6Address(address) {
 }
 function isPrivateIPv4(octets) {
   const [a, b] = octets;
-  return a === 0 || a === 10 || a === 127 || a === 172 && b >= 16 && b <= 31 || a === 192 && b === 168 || a === 169 && b === 254 || a >= 224 && a <= 239 || a >= 240;
+  return a === 0 || a === 10 || a === 127 || a === 172 && b >= 16 && b <= 31 || a === 192 && b === 168 || a === 169 && b === 254 || a === 100 && b >= 64 && b <= 127 || a >= 224 && a <= 239 || a >= 240;
 }
 
 class WebFingerError extends Error {
@@ -228,7 +228,7 @@ class WebFinger {
         ]);
       }
       const firstGroup = ipv6[0];
-      return (firstGroup & 65024) === 64512 || (firstGroup & 65472) === 65152 || (firstGroup & 65280) === 65280;
+      return (firstGroup & 65024) === 64512 || firstGroup === 100 && ipv6[1] === 65435 && ipv6[2] === 1 || (firstGroup & 65472) === 65152 || (firstGroup & 65280) === 65280;
     }
     return false;
   }

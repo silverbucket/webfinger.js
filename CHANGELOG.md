@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## v3.1.1 - (2026-12-10)
+
+- fix: block the local-use NAT64 prefix 64:ff9b:1::/48 (#190)
+- fix: block CGNAT addresses used to reach cloud metadata (#189)
+- ci: publish to npm via Trusted Publishing (OIDC) instead of NPM_TOKEN (#193)
+- ci: publish to npm before creating git tag and GitHub release (#191)
+
+
 ## v3.1.0 - (2026-10-07)
 
 - fix: block NAT64 embeddings of private IPv4 addresses (#186)
